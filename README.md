@@ -6,7 +6,7 @@ ABIs and addresses of the [Weephole](https://weephole.run) contracts on Elysium 
 | Path | Contents |
 | :--- | :--- |
 | `abi/*.json` | One ABI per contract |
-| `deployments/99901.json` | Elysium: addresses, deployment blocks and transactions, the treasury and the feed's keeper, the pass price and period, and the price of each Review package |
+| `deployments/99901.json` | Elysium: addresses, deployment blocks and transactions, the treasury, the feed's keeper and the registry's attester, the pass price and period, and the price of each Review package |
 | `deployments/4663.json` | Robinhood Chain: addresses, deployment blocks and transactions, the treasury and attester, the pass price and period, and the ETH/USD feed |
 | `src/index.ts` | The same ABIs and addresses, typed, plus `elysium` and `robinhoodChain` definitions |
 | `examples/read-pass.ts` | Reads the pass price, today's HYPE quote and an account's pass time |
@@ -14,18 +14,21 @@ ABIs and addresses of the [Weephole](https://weephole.run) contracts on Elysium 
 
 ## Addresses
 
-Elysium (99901), where Pro passes and Review packages are paid in HYPE:
+Elysium (99901), where released scans of verified projects are recorded and Pro passes and Review packages are paid
+in HYPE:
 
 | Contract | Address |
 | :--- | :--- |
+| WeepholeRegistry | `0x9c8c11d21C73aCB373AdbC57B7f8429b3b477f04` |
 | WeepholePass | `0x23076B109fB4657B2023805ac77D3c09C2936526` |
 | WeepholeReview | `0xb2B96dEEb0C406A9c4d2ac79841DC81FAf2914E3` |
 | WeepholeFeed | `0xd67857cd2f52114820B7B49966032785320134e3` |
 
-Both price in USD through `WeepholeFeed`, HYPE/USD with 8 decimals. Review packages are `1` Token Review ($49), `2`
+The pass and `WeepholeReview` price in USD through `WeepholeFeed`, HYPE/USD with 8 decimals. Review packages are `1` Token Review ($49), `2`
 Project Review ($149) and `3` Protocol Review ($399).
 
-Robinhood Chain (4663), the earlier deployment, with the registry of released scans and the first pass:
+Robinhood Chain (4663), the earlier deployment, with the first registry (its earlier records stay there) and the first
+pass:
 
 | Contract | Address |
 | :--- | :--- |
