@@ -1,30 +1,20 @@
 # Weephole interfaces
 
-ABIs and addresses of the [Weephole](https://weephole.run) contracts on Robinhood Chain (chain ID 4663) and Elysium
-(chain ID 99901), as plain JSON and as `as const` TypeScript for viem and wagmi.
+ABIs and addresses of the [Weephole](https://weephole.run) contracts on Elysium (chain ID 99901) and Robinhood Chain
+(chain ID 4663), as plain JSON and as `as const` TypeScript for viem and wagmi.
 
 | Path | Contents |
 | :--- | :--- |
 | `abi/*.json` | One ABI per contract |
-| `deployments/4663.json` | Robinhood Chain: addresses, deployment blocks and transactions, the treasury and attester, the pass price and period, and the ETH/USD feed |
 | `deployments/99901.json` | Elysium: addresses, deployment blocks and transactions, the treasury and the feed's keeper, the pass price and period, and the price of each Review package |
-| `src/index.ts` | The same ABIs and addresses, typed, plus `robinhoodChain` and `elysium` definitions |
+| `deployments/4663.json` | Robinhood Chain: addresses, deployment blocks and transactions, the treasury and attester, the pass price and period, and the ETH/USD feed |
+| `src/index.ts` | The same ABIs and addresses, typed, plus `elysium` and `robinhoodChain` definitions |
 | `examples/read-pass.ts` | Reads the pass price, today's HYPE quote and an account's pass time |
 | `examples/read-review.ts` | Reads each Review package's price, today's HYPE cost and the payment of an order |
 
 ## Addresses
 
-Robinhood Chain (4663):
-
-| Contract | Address |
-| :--- | :--- |
-| WeepholePass | `0xd67857cd2f52114820B7B49966032785320134e3` |
-| WeepholeRegistry | `0xf316597654286C39dC880270360bBd20710c7976` |
-
-The pass prices in USD through the Chainlink ETH/USD feed on Robinhood Chain,
-`0x78F3556b67E17Df817D51Ef5a990cDaF09E8d3A9` (8 decimals).
-
-Elysium (99901), where new Pro passes and Review packages are paid in HYPE:
+Elysium (99901), where Pro passes and Review packages are paid in HYPE:
 
 | Contract | Address |
 | :--- | :--- |
@@ -34,6 +24,16 @@ Elysium (99901), where new Pro passes and Review packages are paid in HYPE:
 
 Both price in USD through `WeepholeFeed`, HYPE/USD with 8 decimals. Review packages are `1` Token Review ($49), `2`
 Project Review ($149) and `3` Protocol Review ($399).
+
+Robinhood Chain (4663), the earlier deployment, with the registry of released scans and the first pass:
+
+| Contract | Address |
+| :--- | :--- |
+| WeepholeRegistry | `0xf316597654286C39dC880270360bBd20710c7976` |
+| WeepholePass | `0xd67857cd2f52114820B7B49966032785320134e3` |
+
+That pass prices in USD through the Chainlink ETH/USD feed on Robinhood Chain,
+`0x78F3556b67E17Df817D51Ef5a990cDaF09E8d3A9` (8 decimals).
 
 ## Use
 
@@ -59,7 +59,7 @@ Run the examples:
 - `npx tsx examples/read-review.ts <id>` prints the HYPE/USD price, each Review package's price and cost in HYPE, and the
   payment of the order whose review page is `weephole.run/review/<id>`.
 
-`ROBINHOOD_RPC_URL` and `ELYSIUM_RPC_URL` point them at other RPCs.
+`ELYSIUM_RPC_URL` and `ROBINHOOD_RPC_URL` point them at other RPCs.
 
 ## Related
 
