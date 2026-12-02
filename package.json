@@ -1,7 +1,7 @@
 {
   "name": "weephole-interfaces",
   "version": "1.0.0",
-  "description": "ABIs and Robinhood Chain addresses of the Weephole contracts, as JSON and as const TypeScript.",
+  "description": "ABIs and addresses of the Weephole contracts on Robinhood Chain and Elysium, as JSON and as const TypeScript.",
   "license": "MIT",
   "type": "module",
   "main": "src/index.ts",
@@ -13,7 +13,8 @@
   ],
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "example": "tsx examples/read-pass.ts"
+    "example": "tsx examples/read-pass.ts",
+    "example:review": "tsx examples/read-review.ts"
   },
   "devDependencies": {
     "typescript": "^5.9.3",

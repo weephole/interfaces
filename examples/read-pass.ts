@@ -1,22 +1,26 @@
-// Reads the Pro pass on Robinhood Chain: the price, today's ETH quote for one pass, and an account's Pro time.
+// Reads the Pro pass: the price, today's HYPE quote for one pass on Elysium, and an account's pass time on both chains.
 //   npx tsx examples/read-pass.ts [0xACCOUNT]
 import { createPublicClient, formatEther, http, isAddress } from "viem";
-import { robinhoodChain, weephole4663, weepholePassAbi } from "../src/index.js";
+import { elysium, robinhoodChain, weephole4663, weephole99901, weepholePassAbi } from "../src/index.js";
 
-const client = createPublicClient({ chain: robinhoodChain, transport: http(process.env.ROBINHOOD_RPC_URL) });
-const pass = { address: weephole4663.contracts.WeepholePass, abi: weepholePassAbi } as const;
+const elysiumClient = createPublicClient({ chain: elysium, transport: http(process.env.ELYSIUM_RPC_URL) });
+const robinhoodClient = createPublicClient({ chain: robinhoodChain, transport: http(process.env.ROBINHOOD_RPC_URL) });
+const pass = { address: weephole99901.contracts.WeepholePass, abi: weepholePassAbi } as const;
+const firstPass = { address: weephole4663.contracts.WeepholePass, abi: weepholePassAbi } as const;
 
 const [priceUsd8, quote] = await Promise.all([
-  client.readContract({ ...pass, functionName: "priceUsd8" }),
-  client.readContract({ ...pass, functionName: "quote", args: [1] }),
+  elysiumClient.readContract({ ...pass, functionName: "priceUsd8" }),
+  elysiumClient.readContract({ ...pass, functionName: "quote", args: [1] }),
 ]);
-console.log(`One 30 day pass: $${Number(priceUsd8) / 1e8}, ${formatEther(quote)} ETH at the current ETH/USD rate.`);
+console.log(`One 30 day pass: $${Number(priceUsd8) / 1e8}, ${formatEther(quote)} HYPE at the current HYPE/USD rate.`);
 
 const account = process.argv[2];
 if (account && isAddress(account)) {
-  const [pro, expiry] = await Promise.all([
-    client.readContract({ ...pass, functionName: "isPro", args: [account] }),
-    client.readContract({ ...pass, functionName: "expiry", args: [account] }),
+  // Weephole counts the later of the two: the pass on Elysium and the first pass on Robinhood Chain.
+  const expiries = await Promise.all([
+    elysiumClient.readContract({ ...pass, functionName: "expiry", args: [account] }),
+    robinhoodClient.readContract({ ...firstPass, functionName: "expiry", args: [account] }),
   ]);
-  console.log(pro ? `${account} has Pro until ${new Date(Number(expiry) * 1000).toISOString()}.` : `${account} has no Pro time running.`);
+  const expiry = Math.max(...expiries.map(Number));
+  console.log(expiry * 1000 > Date.now() ? `${account} has a pass running until ${new Date(expiry * 1000).toISOString()}.` : `${account} has no pass running.`);
 }
