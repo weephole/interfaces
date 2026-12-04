@@ -17,7 +17,7 @@
     "example:review": "tsx examples/read-review.ts"
   },
   "devDependencies": {
-    "typescript": "^5.9.3",
+    "typescript": "^7.0.2",
     "viem": "^2.21.0",
     "@types/node": "^22.0.0",
     "tsx": "^4.19.0"
