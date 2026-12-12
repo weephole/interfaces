@@ -1,21 +1,36 @@
 # Weephole interfaces
 
-ABIs and addresses of the [Weephole](https://weephole.run) contracts on Elysium (chain ID 99901) and Robinhood Chain
-(chain ID 4663), as plain JSON and as `as const` TypeScript for viem and wagmi.
+ABIs and addresses of the [Weephole](https://weephole.run) contracts on Robinhood Chain (chain ID 4663) and Elysium
+(chain ID 99901), as plain JSON and as `as const` TypeScript for viem and wagmi.
 
 | Path | Contents |
 | :--- | :--- |
 | `abi/*.json` | One ABI per contract |
+| `deployments/4663.json` | Robinhood Chain: addresses, deployment blocks and transactions, the treasury and attester, the pass price and period, the price of each Review package, the router's fee rates and the ETH/USD feed |
 | `deployments/99901.json` | Elysium: addresses, deployment blocks and transactions, the treasury, the feed's keeper and the registry's attester, the pass price and period, and the price of each Review package |
-| `deployments/4663.json` | Robinhood Chain: addresses, deployment blocks and transactions, the treasury and attester, the pass price and period, and the ETH/USD feed |
-| `src/index.ts` | The same ABIs and addresses, typed, plus `elysium` and `robinhoodChain` definitions |
+| `src/index.ts` | The same ABIs and addresses, typed, plus `robinhoodChain` and `elysium` definitions |
 | `examples/read-pass.ts` | Reads the pass price, today's HYPE quote and an account's pass time |
-| `examples/read-review.ts` | Reads each Review package's price, today's HYPE cost and the payment of an order |
+| `examples/read-review.ts` | Reads each Review package's price on Elysium, today's HYPE cost and the payment of an order |
 
 ## Addresses
 
-Elysium (99901), where released scans of verified projects are recorded and Pro passes and Review packages are paid
-in HYPE:
+Robinhood Chain (4663), where released scans of verified projects are recorded and Pro passes and Review packages are
+paid in ETH:
+
+| Contract | Address |
+| :--- | :--- |
+| WeepholeRegistry | `0xf316597654286C39dC880270360bBd20710c7976` |
+| WeepholePass | `0xd67857cd2f52114820B7B49966032785320134e3` |
+| WeepholeReview | `0xC75170A8b3c89d5ad3Dd9BAA0eB0449A3b2F9B4f` |
+| WeepholeRouter | `0xCC9F7f80BFC26e67ae59EC6667d161b9aeCaBEBe` |
+
+The pass and `WeepholeReview` price in USD through the Chainlink ETH/USD feed on Robinhood Chain,
+`0x78F3556b67E17Df817D51Ef5a990cDaF09E8d3A9` (8 decimals). Review packages are `1` Token Review ($49), `2` Project
+Review ($149) and `3` Protocol Review ($399). `WeepholeRouter` trades a coin on its Pons launch curve and takes a fee of
+0.5%, or 0.3% for a Pro holder (`feeBpsOf(account)`).
+
+Elysium (99901), where a project whose contract lives on Elysium is recorded as well, and Pro passes and Review
+packages are paid in HYPE:
 
 | Contract | Address |
 | :--- | :--- |
@@ -24,32 +39,21 @@ in HYPE:
 | WeepholeReview | `0xb2B96dEEb0C406A9c4d2ac79841DC81FAf2914E3` |
 | WeepholeFeed | `0xd67857cd2f52114820B7B49966032785320134e3` |
 
-The pass and `WeepholeReview` price in USD through `WeepholeFeed`, HYPE/USD with 8 decimals. Review packages are `1` Token Review ($49), `2`
-Project Review ($149) and `3` Protocol Review ($399).
-
-Robinhood Chain (4663), the earlier deployment, with the first registry (its earlier records stay there) and the first
-pass:
-
-| Contract | Address |
-| :--- | :--- |
-| WeepholeRegistry | `0xf316597654286C39dC880270360bBd20710c7976` |
-| WeepholePass | `0xd67857cd2f52114820B7B49966032785320134e3` |
-
-That pass prices in USD through the Chainlink ETH/USD feed on Robinhood Chain,
-`0x78F3556b67E17Df817D51Ef5a990cDaF09E8d3A9` (8 decimals).
+The pass and `WeepholeReview` there price in USD through `WeepholeFeed`, HYPE/USD with 8 decimals, with the same three
+packages.
 
 ## Use
 
 ```ts
 import { createPublicClient, http } from "viem";
-import { elysium, weephole99901, weepholeReviewAbi } from "weephole-interfaces";
+import { robinhoodChain, weephole4663, weepholeReviewAbi } from "weephole-interfaces";
 
-const client = createPublicClient({ chain: elysium, transport: http() });
+const client = createPublicClient({ chain: robinhoodChain, transport: http() });
 const wei = await client.readContract({
-  address: weephole99901.contracts.WeepholeReview,
+  address: weephole4663.contracts.WeepholeReview,
   abi: weepholeReviewAbi,
   functionName: "quote",
-  args: [2], // Project Review
+  args: [2], // Project Review, in ETH
 });
 ```
 
