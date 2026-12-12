@@ -9,8 +9,8 @@ ABIs and addresses of the [Weephole](https://weephole.run) contracts on Robinhoo
 | `deployments/4663.json` | Robinhood Chain: addresses, deployment blocks and transactions, the treasury and attester, the pass price and period, the price of each Review package, the router's fee rates and the ETH/USD feed |
 | `deployments/99901.json` | Elysium: addresses, deployment blocks and transactions, the treasury, the feed's keeper and the registry's attester, the pass price and period, and the price of each Review package |
 | `src/index.ts` | The same ABIs and addresses, typed, plus `robinhoodChain` and `elysium` definitions |
-| `examples/read-pass.ts` | Reads the pass price, today's HYPE quote and an account's pass time |
-| `examples/read-review.ts` | Reads each Review package's price on Elysium, today's HYPE cost and the payment of an order |
+| `examples/read-pass.ts` | Reads the pass price, today's cost in ETH on Robinhood Chain and in HYPE on Elysium, and an account's pass time |
+| `examples/read-review.ts` | Reads each Review package's price, today's cost in ETH and in HYPE, and the payment of an order |
 
 ## Addresses
 
@@ -30,7 +30,7 @@ Review ($149) and `3` Protocol Review ($399). `WeepholeRouter` trades a coin on 
 0.5%, or 0.3% for a Pro holder (`feeBpsOf(account)`).
 
 Elysium (99901), where a project whose contract lives on Elysium is recorded as well, and Pro passes and Review
-packages are paid in HYPE:
+packages can be paid in HYPE, the other direct way:
 
 | Contract | Address |
 | :--- | :--- |
@@ -61,10 +61,11 @@ Install from GitHub with `npm install github:weephole/interfaces`, or copy the J
 
 Run the examples:
 
-- `npm install && npx tsx examples/read-pass.ts 0xACCOUNT` prints the price of one pass in USD, its cost in HYPE at the
-  current rate, and when the account's pass time ends (the later of its passes on Elysium and Robinhood Chain).
-- `npx tsx examples/read-review.ts <id>` prints the HYPE/USD price, each Review package's price and cost in HYPE, and the
-  payment of the order whose review page is `weephole.run/review/<id>`.
+- `npm install && npx tsx examples/read-pass.ts 0xACCOUNT` prints the price of one pass in USD, its cost in ETH on
+  Robinhood Chain and in HYPE on Elysium at the current rates, and when the account's pass time ends (the later of its
+  passes on the two chains).
+- `npx tsx examples/read-review.ts <id>` prints the ETH/USD and HYPE/USD prices, each Review package's price and cost in
+  ETH and in HYPE, and the payment of the order whose review page is `weephole.run/review/<id>`, on either chain.
 
 `ELYSIUM_RPC_URL` and `ROBINHOOD_RPC_URL` point them at other RPCs.
 
