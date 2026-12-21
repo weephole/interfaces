@@ -20,7 +20,7 @@
     "typescript": "^5.9.3",
     "viem": "^2.21.0",
     "@types/node": "^22.0.0",
-    "tsx": "^4.19.0"
+    "tsx": "^4.23.16"
   },
   "repository": {
     "type": "git",
